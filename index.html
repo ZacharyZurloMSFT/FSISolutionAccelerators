@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore GitHub samples and guided labs for banking, capital markets, and insurance.">
+  <title>Financial Services Solution Accelerators</title>
+  <script>
+    (() => {
+      const param = new URLSearchParams(window.location.search).get("scoutTheme");
+      const theme =
+        param || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --cp-bg: #f7f4ef;
+      --cp-bg-elevated: #fcfbf8;
+      --cp-surface: #ffffff;
+      --cp-surface-soft: #f5f5f5;
+      --cp-border: #dedede;
+      --cp-border-strong: #919191;
+      --cp-text: #242424;
+      --cp-text-muted: #5c5c5c;
+      --cp-text-soft: #6f6f6f;
+      --cp-accent: #b11f4b;
+      --cp-accent-hover: #9a1a41;
+      --cp-accent-soft: rgba(177, 31, 75, 0.08);
+      --cp-accent-fg: #ffffff;
+      --cp-success: #16a34a;
+      --cp-danger: #dc2626;
+      --cp-warning: #f59e0b;
+      --cp-link: #0078d4;
+      --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.12);
+      --cp-overlay: rgba(255, 255, 255, 0.8);
+      --cp-panel: rgba(255, 255, 255, 0.86);
+      --cp-panel-strong: rgba(255, 255, 255, 0.96);
+      --cp-sheen: rgba(255, 255, 255, 0.55);
+      --cp-highlight: rgba(177, 31, 75, 0.12);
+    }
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --cp-bg: #3d3b3a;
+      --cp-bg-elevated: #343231;
+      --cp-surface: #292929;
+      --cp-surface-soft: #2e2e2e;
+      --cp-border: #474747;
+      --cp-border-strong: #5f5f5f;
+      --cp-text: #dedede;
+      --cp-text-muted: #919191;
+      --cp-text-soft: #b0b0b0;
+      --cp-accent: #fd8ea1;
+      --cp-accent-hover: #fb7b91;
+      --cp-accent-soft: rgba(253, 142, 161, 0.14);
+      --cp-accent-fg: #1a1a1a;
+      --cp-success: #4ade80;
+      --cp-danger: #f87171;
+      --cp-warning: #fbbf24;
+      --cp-link: #4da6ff;
+      --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
+      --cp-overlay: rgba(41, 41, 41, 0.88);
+      --cp-panel: rgba(41, 41, 41, 0.72);
+      --cp-panel-strong: rgba(41, 41, 41, 0.96);
+      --cp-sheen: rgba(255, 255, 255, 0.04);
+      --cp-highlight: rgba(253, 142, 161, 0.12);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--cp-bg);
+      color: var(--cp-text);
+      font: 1rem / 1.55 "Segoe UI", Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    a { color: inherit; text-underline-offset: .22em; }
+    a:focus-visible {
+      outline: 2px solid var(--cp-accent);
+      outline-offset: 4px;
+    }
+    h1, h2, h3, p { margin: 0; }
+    .wrap { max-width: 76rem; margin-inline: auto; padding-inline: clamp(1rem, 5vw, 3rem); }
+    .eyebrow {
+      color: var(--cp-accent);
+      font: 700 .75rem / 1.5 Consolas, "Courier New", Courier, monospace;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .skip-link {
+      position: absolute;
+      top: .75rem;
+      left: .75rem;
+      z-index: 1;
+      padding: .5rem .75rem;
+      background: var(--cp-surface);
+      border-radius: .625rem;
+      transform: translateY(-200%);
+    }
+    .skip-link:focus { transform: none; }
+    .masthead { background: var(--cp-bg-elevated); border-bottom: 1px solid var(--cp-border); }
+    .masthead .wrap {
+      min-height: 4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .wordmark { display: flex; align-items: center; gap: .75rem; font-weight: 650; }
+    .mark, .sector-icon {
+      flex: none;
+      display: grid;
+      place-items: center;
+      border-radius: .625rem;
+      background: var(--cp-accent-soft);
+      color: var(--cp-accent);
+    }
+    .mark { width: 2rem; height: 2rem; }
+    .sector-icon { width: 2.75rem; height: 2.75rem; }
+    .mark svg, .sector-icon svg { width: 1.25rem; height: 1.25rem; }
+    .masthead-note { color: var(--cp-text-soft); font-size: .875rem; }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      gap: clamp(1.5rem, 5vw, 4rem);
+      align-items: center;
+      padding-block: clamp(2.75rem, 7vw, 5.5rem);
+    }
+    h1 {
+      margin-block: .75rem 1rem;
+      max-width: 16ch;
+      font-size: clamp(2.375rem, 6.3vw, 5.25rem);
+      line-height: .99;
+      letter-spacing: -.055em;
+      font-weight: 700;
+    }
+    .hero-copy { max-width: 52ch; color: var(--cp-text-soft); font-size: 1.125rem; }
+    .directory {
+      padding: clamp(1rem, 3vw, 1.5rem);
+      background: var(--cp-bg-elevated);
+      border: 1px solid var(--cp-border);
+      border-radius: 16px;
+    }
+    .directory ul { margin: .5rem 0 0; padding: 0; list-style: none; }
+    .directory li:not(:first-child) { border-top: 1px solid var(--cp-border); }
+    .directory a {
+      display: grid;
+      grid-template-columns: 2ch 1fr auto;
+      gap: .75rem;
+      align-items: center;
+      min-height: 3rem;
+      padding-inline: .5rem;
+      border-radius: .625rem;
+      font-weight: 650;
+      text-decoration: none;
+    }
+    .directory a:hover { background: var(--cp-accent-soft); text-decoration: underline; }
+    .directory a span:first-child { color: var(--cp-text-soft); letter-spacing: 0; }
+    .directory a span:last-child { color: var(--cp-accent); }
+    .catalog {
+      border-block: 1px solid var(--cp-border);
+      background: var(--cp-bg-elevated);
+      padding-block: clamp(2rem, 5vw, 3.5rem);
+    }
+    .catalog h2 {
+      margin-block: .25rem .5rem;
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      line-height: 1.1;
+      letter-spacing: -.03em;
+    }
+    .sector-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    .sector {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      min-width: 0;
+      scroll-margin-top: 1rem;
+    }
+    .sector-heading { display: flex; align-items: center; gap: .75rem; }
+    .sector:target .sector-icon { background: var(--cp-accent); color: var(--cp-accent-fg); }
+    .sector h3 { font-size: 1.25rem; line-height: 1.2; }
+    .accelerator {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: .75rem;
+      padding: 1.25rem;
+      background: var(--cp-surface);
+      border: 1px solid var(--cp-border);
+      border-radius: 16px;
+      box-shadow: 0 1px 2px var(--cp-border);
+    }
+    .accelerator h4 { margin: 0; font-size: 1.125rem; line-height: 1.3; }
+    .accelerator p, .catalog-copy { color: var(--cp-text-soft); }
+    .accelerator .eyebrow { color: var(--cp-accent); letter-spacing: .075em; }
+    .repo-link {
+      display: inline-flex;
+      gap: .5rem;
+      align-items: center;
+      min-height: 2.75rem;
+      margin-top: auto;
+      color: var(--cp-accent);
+      font-weight: 650;
+    }
+    .repo-link:hover { color: var(--cp-accent-hover); }
+    .footer {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: .5rem 1.5rem;
+      padding-block: 1.25rem;
+      color: var(--cp-text-soft);
+      font-size: .875rem;
+    }
+    .footer a { color: var(--cp-accent); white-space: nowrap; }
+    @media (max-width: 53rem) {
+      .hero { grid-template-columns: minmax(0, 1fr); }
+      .sector-grid { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+    }
+    @media (max-width: 32rem) {
+      .masthead-note { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="masthead" id="top">
+    <div class="wrap">
+      <p class="wordmark">
+        <span class="mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"></path>
+          </svg>
+        </span>
+        Solution library
+      </p>
+      <p class="masthead-note">GitHub resource catalog</p>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="wrap hero">
+      <div>
+        <p class="eyebrow">Industry solution library</p>
+        <h1>Financial Services Solution Accelerators</h1>
+        <p class="hero-copy">Explore GitHub samples and guided labs for banking, capital markets, and insurance. Use the code and setup guides to evaluate an approach in your own environment.</p>
+      </div>
+      <nav class="directory" aria-labelledby="directory-heading">
+        <h2 class="eyebrow" id="directory-heading">Explore by industry</h2>
+        <ul>
+          <li><a href="#banking"><span class="eyebrow" aria-hidden="true">01</span> Banking <span aria-hidden="true">&darr;</span></a></li>
+          <li><a href="#capital-markets"><span class="eyebrow" aria-hidden="true">02</span> Capital Markets <span aria-hidden="true">&darr;</span></a></li>
+          <li><a href="#insurance"><span class="eyebrow" aria-hidden="true">03</span> Insurance <span aria-hidden="true">&darr;</span></a></li>
+        </ul>
+      </nav>
+    </div>
+    <section class="catalog" aria-labelledby="catalog-heading">
+      <div class="wrap">
+        <p class="eyebrow">Accelerator catalog</p>
+        <h2 id="catalog-heading">Find a starting point</h2>
+        <p class="catalog-copy">Choose a scenario below, then visit GitHub for the code and setup instructions.</p>
+        <div class="sector-grid">
+          <section class="sector" id="banking" aria-labelledby="banking-heading">
+            <div class="sector-heading">
+              <span class="sector-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 9h18l-9-5-9 5Zm2.5 3v5m6.5-5v5m6.5-5v5M3 20h18"></path>
+                </svg>
+              </span>
+              <h3 id="banking-heading">Banking</h3>
+            </div>
+            <article class="accelerator">
+              <p class="eyebrow">Demo &middot; Microsoft</p>
+              <h4>KYC Case Investigation Cockpit</h4>
+              <p>Review onboarding documents, investigate company ownership, and spot missing evidence. AI drafts a summary while the analyst retains control of the final decision.</p>
+              <a class="repo-link" href="https://github.com/microsoft/github-vteam-industry-demos/tree/main/industries/financial-services/kyc-case-investigation-cockpit" aria-label="View on GitHub: KYC Case Investigation Cockpit">View on GitHub <span aria-hidden="true">&#8599;</span></a>
+            </article>
+          </section>
+          <section class="sector" id="capital-markets" aria-labelledby="capital-markets-heading">
+            <div class="sector-heading">
+              <span class="sector-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 4v16h16M8 15l4-4 3 2 5-6m-4 0h4v4"></path>
+                </svg>
+              </span>
+              <h3 id="capital-markets-heading">Capital Markets</h3>
+            </div>
+            <article class="accelerator">
+              <p class="eyebrow">Sample app &middot; Azure Samples</p>
+              <h4>Investment Opportunity Analysis</h4>
+              <p>Use specialized AI agents to review investment documents from financial, risk, market, and compliance perspectives and compare what-if scenarios.</p>
+              <a class="repo-link" href="https://github.com/Azure-Samples/Agentic-AI-Investment-Analysis-Sample" aria-label="View on GitHub: Investment Opportunity Analysis">View on GitHub <span aria-hidden="true">&#8599;</span></a>
+            </article>
+          </section>
+          <section class="sector" id="insurance" aria-labelledby="insurance-heading">
+            <div class="sector-heading">
+              <span class="sector-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3 4 6v5c0 5 3 8 8 10 5-2 8-5 8-10V6l-8-3Zm-3 9 2 2 4-4"></path>
+                </svg>
+              </span>
+              <h3 id="insurance-heading">Insurance</h3>
+            </div>
+            <article class="accelerator">
+              <p class="eyebrow">Guided lab &middot; Microsoft</p>
+              <h4>ClaimSight: Insurance Claims Processing</h4>
+              <p>Build a workflow that extracts details from accident statements, retrieves relevant policy language, and routes cases for human review when needed.</p>
+              <a class="repo-link" href="https://github.com/microsoft/Agentic-SDLC/tree/main/03-Azure/01-04-AI/05_Claims_Processing" aria-label="View on GitHub: ClaimSight Insurance Claims Processing">View on GitHub <span aria-hidden="true">&#8599;</span></a>
+            </article>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer">
+    <p>Review each repository's license, prerequisites, and suitability before using a sample in production.</p>
+    <a href="#top">Back to top <span aria-hidden="true">&uarr;</span></a>
+  </footer>
+</body>
+</html>
