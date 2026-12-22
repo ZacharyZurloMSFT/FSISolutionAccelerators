@@ -171,6 +171,7 @@
     .sector-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: start;
       gap: 1rem;
       margin-top: 1.5rem;
     }
@@ -264,7 +265,7 @@
       <div class="wrap">
         <p class="eyebrow">Accelerator catalog</p>
         <h2 id="catalog-heading">Find a starting point</h2>
-        <p class="catalog-copy">Choose a scenario below, then visit GitHub for the code and setup instructions.</p>
+        <p class="catalog-copy">Explore a use case or go directly to GitHub for code and setup instructions.</p>
         <div class="sector-grid">
           <section class="sector" id="banking" aria-labelledby="banking-heading">
             <div class="sector-heading">
@@ -307,6 +308,12 @@
               </span>
               <h3 id="insurance-heading">Insurance</h3>
             </div>
+            <article class="accelerator">
+              <p class="eyebrow">Solution accelerator &middot; InsureAI</p>
+              <h4>Health Underwriting</h4>
+              <p>See how an AI-assisted workbench extracts application details, assesses them against underwriting guidelines, and presents findings for review.</p>
+              <a class="repo-link" href="./health-underwriting.html">Explore Health Underwriting <span aria-hidden="true">&rarr;</span></a>
+            </article>
             <article class="accelerator">
               <p class="eyebrow">Guided lab &middot; Microsoft</p>
               <h4>ClaimSight: Insurance Claims Processing</h4>
